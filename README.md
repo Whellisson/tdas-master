@@ -1,5 +1,7 @@
 # TDAS Master
 
+![Screenshot](docs/screenshot.png)
+
 Plataforma de estudo para o concurso de Técnico em Desenvolvimento e Assistência Social (TDAS) do Distrito Federal. Gera questões comentadas, explicações e dicas com IA, a partir de um banco de questões próprio que cresce com o uso.
 
 Projeto pessoal de estudo, feito para resolver um problema real: estudar com questões no estilo da banca, com explicação do porquê de cada alternativa, sem depender de cursinho.
