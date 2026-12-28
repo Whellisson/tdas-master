@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDAS Master - Preparatório Concurso</title>
+<style>
+:root[data-theme="dark"] {
+  --bg: #0c0f1e; --bg2: #111524; --bg3: #181d30;
+  --surface: #1a2140; --surface2: #222b4a; --surface3: #2a3355;
+  --text: #e8eaf0; --text2: #9aa2b8; --text3: #5a6278;
+  --primary: #4fc3f7; --primary2: #1565c0; --primary-dim: rgba(79,195,247,0.12);
+  --success: #4caf50; --success-dim: rgba(76,175,80,0.12);
+  --error: #ef5350; --error-dim: rgba(239,83,80,0.12);
+  --warn: #ffa726; --warn-dim: rgba(255,167,38,0.12);
+  --border: rgba(255,255,255,0.06); --border2: rgba(255,255,255,0.1);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4); --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --card-bg: linear-gradient(145deg, #1a2140, #1e2648);
+  --glass: rgba(26,33,64,0.85);
+}
+:root[data-theme="light"] {
+  --bg: #f0f2f5; --bg2: #ffffff; --bg3: #f5f7fa;
+  --surface: #ffffff; --surface2: #f0f2f5; --surface3: #e8eaf0;
+  --text: #1a1a2e; --text2: #5a6278; --text3: #9aa2b8;
+  --primary: #1565c0; --primary2: #0d47a1; --primary-dim: rgba(21,101,192,0.08);
+  --success: #2e7d32; --success-dim: rgba(46,125,50,0.08);
+  --error: #c62828; --error-dim: rgba(198,40,40,0.08);
+  --warn: #e65100; --warn-dim: rgba(230,81,0,0.08);
+  --border: rgba(0,0,0,0.08); --border2: rgba(0,0,0,0.12);
+  --shadow: 0 4px 24px rgba(0,0,0,0.08); --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --card-bg: #ffffff; --glass: rgba(255,255,255,0.9);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  display: flex; height: 100vh; overflow: hidden;
+  transition: background .3s, color .3s;
+}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* Sidebar */
+.sidebar {
+  width: 260px; min-width: 260px; background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; height: 100vh;
+  overflow: hidden; transition: margin-left .3s, transform .3s; z-index: 50;
+}
+.sidebar-header {
+  padding: 16px 16px 12px; display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-header .logo {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #fff; font-size: 16px; flex-shrink: 0;
+}
+.sidebar-header h1 { font-size: 17px; font-weight: 700; color: var(--text); }
+.sidebar-header .badge {
+  font-size: 9px; background: var(--primary); color: #fff;
+  padding: 2px 6px; border-radius: 4px; font-weight: 700; letter-spacing: .5px;
+  margin-left: auto;
+}
+.sidebar-search { padding: 10px 12px; }
+.sidebar-search input {
+  width: 100%; padding: 8px 12px 8px 32px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text);
+  font-size: 13px; outline: none; transition: border .2s;
+}
+.sidebar-search input:focus { border-color: var(--primary); }
+.sidebar-search { position: relative; }
+.sidebar-search::before {
+  content: '🔍'; position: absolute; left: 20px; top: 50%;
+  transform: translateY(-50%); font-size: 12px; opacity: .5; pointer-events: none;
+}
+.sidebar-groups { flex: 1; overflow-y: auto; padding: 4px 8px 12px; }
+.group-title {
+  font-size: 10px; font-weight: 700; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1.2px;
+  padding: 10px 10px 4px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  transition: color .15s;
+}
+.group-title:hover { color: var(--text2); }
+.group-items { display: flex; flex-direction: column; gap: 1px; }
+.topic-item {
+  padding: 7px 10px 7px 16px; cursor: pointer; border-radius: 6px;
+  font-size: 12.5px; color: var(--text2); transition: all .15s;
+  display: flex; align-items: center; gap: 6px; position: relative;
+}
+.topic-item:hover { background: var(--surface); color: var(--text); }
+.topic-item.active {
+  background: var(--primary-dim); color: var(--primary); font-weight: 600;
+}
+.topic-item .pts-badge {
+  margin-left: auto; font-size: 10px; padding: 1px 6px; border-radius: 6px;
+  background: var(--surface2); color: var(--text3); font-weight: 600;
+}
+.topic-item.active .pts-badge { background: var(--primary-dim); color: var(--primary); }
+
+/* Main */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.tabs {
+  display: flex; background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 0 12px; gap: 2px; flex-shrink: 0;
+}
+.tab-btn {
+  padding: 11px 14px; cursor: pointer; border: none; background: none;
+  color: var(--text3); font-size: 12.5px; font-weight: 600;
+  border-bottom: 2px solid transparent; transition: all .15s;
+  white-space: nowrap; display: flex; align-items: center; gap: 5px;
+}
+.tab-btn:hover { color: var(--text2); background: var(--surface); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-btn .due-badge {
+  font-size: 9px; background: var(--error); color: #fff;
+  padding: 1px 5px; border-radius: 8px; font-weight: 700;
+}
+.tab-right {
+  margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 0 4px;
+}
+.tab-right select {
+  padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font-size: 11px; outline: none;
+  cursor: pointer;
+}
+.tab-content { display: none; flex: 1; overflow: hidden; }
+.tab-content.active { display: flex; flex-direction: column; }
+.content-area { flex: 1; overflow-y: auto; padding: 20px 24px; }
+
+/* Cards */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 24px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  margin-bottom: 16px; transition: box-shadow .2s;
+}
+.card:hover { box-shadow: var(--shadow); }
+.card-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+}
+.card-header h3 { font-size: 16px; font-weight: 700; }
+.card-body { font-size: 14px; line-height: 1.6; }
+
+/* Question */
+.question-card { margin-bottom: 16px; }
+.enunciado {
+  font-size: 15px; line-height: 1.7; margin-bottom: 20px;
+  padding: 16px; background: var(--surface); border-radius: 8px;
+  border-left: 3px solid var(--primary);
+}
+.alternativas { display: flex; flex-direction: column; gap: 8px; }
+.alternativa {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px; border: 1.5px solid var(--border2);
+  border-radius: 8px; cursor: pointer; transition: all .15s;
+  font-size: 13.5px; line-height: 1.4; position: relative;
+}
+.alternativa:hover { border-color: var(--primary); background: var(--primary-dim); }
+.alternativa.selected { border-color: var(--primary); background: var(--primary-dim); }
+.alternativa.correct { border-color: var(--success); background: var(--success-dim); }
+.alternativa.wrong { border-color: var(--error); background: var(--error-dim); opacity: .7; }
+.alternativa .letter {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 12px;
+  background: var(--surface2); color: var(--text2); flex-shrink: 0;
+  transition: all .15s;
+}
+.alternativa.selected .letter { background: var(--primary); color: #fff; }
+.alternativa.correct .letter { background: var(--success); color: #fff; }
+.alternativa.wrong .letter { background: var(--error); color: #fff; }
+.alternativa .check-icon { margin-left: auto; font-size: 16px; }
+
+/* Feedback */
+.feedback-card {
+  border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  border: 1.5px solid; display: none; animation: fadeIn .3s;
+}
+.feedback-card.show { display: block; }
+.feedback-card.correct { background: var(--success-dim); border-color: var(--success); }
+.feedback-card.wrong { background: var(--error-dim); border-color: var(--error); }
+.feedback-card h3 { font-size: 16px; margin-bottom: 6px; }
+.feedback-card .pts {
+  font-size: 14px; font-weight: 700; margin-bottom: 10px;
+}
+.feedback-card .explicacao {
+  font-size: 13.5px; line-height: 1.6; padding: 12px;
+  background: var(--surface); border-radius: 8px; margin-top: 8px;
+}
+
+/* Buttons */
+.action-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.btn {
+  padding: 9px 18px; border: none; border-radius: 8px; cursor: pointer;
+  font-size: 13px; font-weight: 600; transition: all .2s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary2)); color: #fff; }
+.btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79,195,247,0.3); }
+.btn-secondary { background: var(--surface2); color: var(--text); }
+.btn-secondary:hover { background: var(--surface3); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { filter: brightness(1.1); }
+.btn-warn { background: var(--warn); color: #fff; }
+.btn-error { background: var(--error); color: #fff; }
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.btn-sm { padding: 6px 12px; font-size: 11.5px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; }
+
+/* Level selector */
+.level-select { display: flex; gap: 4px; margin-bottom: 16px; }
+.level-select button {
+  padding: 5px 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text2);
+  border-radius: 6px; cursor: pointer; font-size: 11.5px; font-weight: 600;
+  transition: all .15s; flex-shrink: 0;
+}
+.level-select button:hover { border-color: var(--primary); color: var(--primary); }
+.level-select button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6); z-index: 200; display: none;
+  align-items: center; justify-content: center; animation: fadeIn .2s;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--bg2); border-radius: 16px; padding: 28px; max-width: 520px;
+  width: 90%; max-height: 80vh; overflow-y: auto;
+  border: 1px solid var(--border2); box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: slideUp .25s;
+}
+.modal h3 { font-size: 18px; margin-bottom: 12px; }
+.modal p { font-size: 14px; line-height: 1.6; color: var(--text2); margin-bottom: 16px; }
+.modal .btn { margin-top: 8px; }
+
+/* Study content */
+.study-content { line-height: 1.8; font-size: 14.5px; }
+.study-content h1, .study-content h2, .study-content h3 { color: var(--primary); margin: 20px 0 10px; }
+.study-content h1 { font-size: 20px; }
+.study-content h2 { font-size: 17px; }
+.study-content h3 { font-size: 15px; }
+.study-content p { margin-bottom: 10px; }
+.study-content ul, .study-content ol { padding-left: 20px; margin-bottom: 10px; }
+.study-content li { margin-bottom: 3px; }
+.study-content code {
+  background: var(--surface2); padding: 1px 5px; border-radius: 4px;
+  font-size: 13px; font-family: 'JetBrains Mono', 'Consolas', monospace;
+}
+.study-content pre {
+  background: var(--surface2); padding: 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; font-size: 13px;
+  border: 1px solid var(--border);
+}
+.study-content strong { color: var(--text); }
+.study-content blockquote {
+  border-left: 3px solid var(--primary); padding: 8px 16px;
+  margin: 10px 0; background: var(--surface); border-radius: 0 8px 8px 0;
+}
+.study-content table {
+  width: 100%; border-collapse: collapse; margin: 12px 0;
+}
+.study-content th, .study-content td {
+  padding: 8px 12px; border: 1px solid var(--border);
+  text-align: left; font-size: 13px;
+}
+.study-content th { background: var(--surface2); font-weight: 700; }
+.study-content hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* Subtopic */
+.subtopic { margin-bottom: 12px; }
+.subtopic-header {
+  padding: 10px 14px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px;
+  cursor: pointer; display: flex; align-items: center; gap: 8px;
+  font-weight: 600; font-size: 13.5px; transition: all .15s;
+}
+.subtopic-header:hover { border-color: var(--primary); }
+.subtopic-header .arrow { transition: transform .2s; font-size: 10px; }
+.subtopic-header.open .arrow { transform: rotate(90deg); }
+.subtopic-body {
+  display: none; padding: 14px; border: 1px solid var(--border);
+  border-top: none; border-radius: 0 0 8px 8px;
+  line-height: 1.7; font-size: 13.5px; animation: fadeIn .2s;
+}
+.subtopic-body.open { display: block; }
+.subtopic-body pre {
+  background: var(--surface2); padding: 10px; border-radius: 6px;
+  margin: 8px 0; overflow-x: auto; font-size: 12.5px;
+}
+
+/* Chat */
+.chat-panel {
+  border-top: 1px solid var(--border); background: var(--bg2);
+  display: flex; flex-direction: column; height: 220px; min-height: 80px;
+  resize: vertical; overflow: hidden;
+}
+.chat-header {
+  padding: 8px 14px; font-size: 12px; font-weight: 600;
+  color: var(--text2); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 6px; cursor: ns-resize;
+}
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 10px 14px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.chat-msg {
+  max-width: 82%; padding: 8px 12px; border-radius: 10px;
+  font-size: 13px; line-height: 1.5;
+}
+.chat-msg.user {
+  align-self: flex-end; background: linear-gradient(135deg, var(--primary), var(--primary2)); color: #fff;
+  border-bottom-right-radius: 3px;
+}
+.chat-msg.ai {
+  align-self: flex-start; background: var(--surface);
+  border-bottom-left-radius: 3px;
+}
+.chat-msg.ai .content { line-height: 1.6; }
+.chat-msg.ai .content h1, .chat-msg.ai .content h2,
+.chat-msg.ai .content h3, .chat-msg.ai .content h4 {
+  font-size: inherit; color: var(--primary); margin: 6px 0 3px;
+}
+.chat-msg.ai .content p { margin: 3px 0; }
+.chat-msg.ai .content ul, .chat-msg.ai .content ol { padding-left: 14px; margin: 3px 0; }
+.chat-msg.ai .content code { background: var(--bg3); padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+.chat-typing {
+  align-self: flex-start; display: flex; gap: 3px;
+  padding: 10px 14px; background: var(--surface);
+  border-radius: 10px; border-bottom-left-radius: 3px;
+}
+.chat-typing span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--text3); animation: pulse 1.4s infinite;
+}
+.chat-typing span:nth-child(2) { animation-delay: .2s; }
+.chat-typing span:nth-child(3) { animation-delay: .4s; }
+.chat-input-area {
+  padding: 6px 10px; display: flex; gap: 6px;
+  border-top: 1px solid var(--border);
+}
+.chat-input-area input {
+  flex: 1; padding: 7px 10px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text);
+  font-size: 12.5px; outline: none;
+}
+.chat-input-area input:focus { border-color: var(--primary); }
+
+/* Estudo Ativo */
+.ativo-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px; margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px; text-align: center;
+  transition: transform .15s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card .value { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-card .label { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+.questao-revisao {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px; margin-bottom: 14px;
+}
+.questao-revisao .meta {
+  font-size: 11px; color: var(--text3); margin-bottom: 8px;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.questao-revisao .meta .tag {
+  padding: 1px 7px; border-radius: 4px; background: var(--surface2);
+}
+.questao-revisao .meta .tag.due { background: var(--warn-dim); color: var(--warn); }
+.questao-revisao .meta .tag.overdue { background: var(--error-dim); color: var(--error); }
+.questao-revisao .alt-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 6px; font-size: 13px;
+  border: 1px solid var(--border); margin-bottom: 4px;
+}
+.questao-revisao .alt-row.correct-answer { border-color: var(--success); background: var(--success-dim); }
+.questao-revisao .alt-row.wrong-answer { border-color: var(--error); background: var(--error-dim); opacity: .6; }
+
+/* Empty state */
+.empty-state {
+  text-align: center; padding: 50px 20px; color: var(--text3);
+}
+.empty-state .icon { font-size: 44px; margin-bottom: 10px; }
+.empty-state h3 { font-size: 17px; margin-bottom: 6px; color: var(--text2); }
+.empty-state p { font-size: 13px; }
+
+/* Simulado */
+.simulado-config { max-width: 500px; margin: 0 auto; }
+.simulado-config h3 { font-size: 20px; margin-bottom: 16px; }
+.simulado-config .config-group { margin-bottom: 16px; }
+.simulado-config label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text2); }
+.simulado-config .checkbox-group {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+.simulado-config .checkbox-group label {
+  font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 12.5px; transition: all .15s;
+}
+.simulado-config .checkbox-group label:hover { border-color: var(--primary); }
+.simulado-config .checkbox-group input:checked + span { color: var(--primary); }
+.simulado-config .checkbox-group label:has(input:checked) { border-color: var(--primary); background: var(--primary-dim); }
+.simulado-config select, .simulado-config input[type="number"] {
+  width: 100%; padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text);
+  font-size: 13px; outline: none;
+}
+.simulado-config select:focus, .simulado-config input[type="number"]:focus { border-color: var(--primary); }
+.simulado-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.simulado-header .timer {
+  font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+.simulado-header .timer.warning { color: var(--warn); animation: pulse 1s infinite; }
+.simulado-header .timer.danger { color: var(--error); animation: pulse .5s infinite; }
+.simulado-progress { margin-bottom: 16px; }
+.simulado-progress .bar {
+  height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden;
+}
+.simulado-progress .bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary2));
+  border-radius: 2px; transition: width .3s;
+}
+.simulado-progress .text { font-size: 12px; color: var(--text3); margin-top: 4px; display: flex; justify-content: space-between; }
+
+/* Result card */
+.result-card { text-align: center; padding: 32px; }
+.result-card .big-score { font-size: 56px; font-weight: 800; color: var(--primary); }
+.result-card .result-label { font-size: 16px; color: var(--text2); margin-top: 4px; }
+.result-card .result-detail { display: flex; justify-content: center; gap: 24px; margin: 16px 0; }
+.result-card .result-detail > div { text-align: center; }
+.result-card .result-detail .num { font-size: 24px; font-weight: 700; }
+.result-card .result-detail .lbl { font-size: 12px; color: var(--text3); }
+
+/* Loading */
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px; gap: 12px; color: var(--text3); flex-direction: column;
+}
+.spinner {
+  width: 28px; height: 28px; border: 3px solid var(--border);
+  border-top-color: var(--primary); border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+  background-size: 200% 100%; animation: shimmer 1.5s infinite;
+  border-radius: 8px; height: 16px; margin-bottom: 8px;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: fixed; bottom: 16px; right: 16px; z-index: 100;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--glass);
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-size: 16px;
+  transition: all .2s; box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+}
+.theme-toggle:hover { transform: scale(1.1); box-shadow: var(--shadow); }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes confetti-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+.confetti-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 999;
+}
+.confetti-piece {
+  position: absolute; width: 8px; height: 8px;
+  animation: confetti-fall 3s ease-in forwards;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { position: fixed; margin-left: -260px; }
+  .sidebar.open { margin-left: 0; }
+  .sidebar-toggle {
+    display: flex; position: fixed; top: 10px; left: 10px; z-index: 51;
+    width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--glass); cursor: pointer; align-items: center;
+    justify-content: center; font-size: 16px; backdrop-filter: blur(8px);
+  }
+  .content-area { padding: 14px; }
+  .simulado-config .checkbox-group { grid-template-columns: 1fr; }
+}
+@media (min-width: 769px) { .sidebar-toggle { display: none; } }
+
+/* .tab-content active fix for simulado */
+.simulado-result .topic-breakdown {
+  margin: 12px 0; text-align: left;
+}
+.simulado-result .topic-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">T</div>
+    <h1>TDAS Master</h1>
+    <span class="badge">v2</span>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" id="searchInput" placeholder="Buscar tópico...">
+  </div>
+  <div class="sidebar-groups" id="sidebarGroups"></div>
+</div>
+
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+<div class="main">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('pratica')">📝 Prática</button>
+    <button class="tab-btn" onclick="switchTab('estudos')">📚 Estudos</button>
+    <button class="tab-btn" onclick="switchTab('simulado')">📋 Simulado</button>
+    <button class="tab-btn" onclick="switchTab('ativo')" id="ativoTabBtn">🔄 Revisão</button>
+    <div class="tab-right">
+      <select id="modelSelect">
+        <option value="gemini-2.0-flash" selected>✨ Gemini 2.0 Flash (nuvem)</option>
+        <option value="gemini-2.5-flash-preview-04-17">✨ Gemini 2.5 Flash (nuvem)</option>
+        <option value="gemma3:12b">Gemma 3 12B (local)</option>
+        <option value="qwen2.5:7b">Qwen 2.5 7B (local)</option>
+        <option value="qwen2.5:1.5b">Qwen 1.5B (local)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- PRÁTICA -->
+  <div class="tab-content active" id="tabPratica">
+    <div class="content-area" id="praticaContent">
+      <div class="empty-state" id="praticaEmpty">
+        <div class="icon">📝</div>
+        <h3>Modo Prática</h3>
+        <p>Selecione um tópico na barra lateral e gere uma questão para praticar.</p>
+        <div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px">
+          <div class="level-select" id="praticaNivelSelector">
+            <button class="active" data-nivel="auto">🎯 Auto</button>
+            <button data-nivel="facil">🟢 Fácil</button>
+            <button data-nivel="medio">🟡 Médio</button>
+            <button data-nivel="dificil">🔴 Difícil</button>
+          </div>
+          <button class="btn btn-primary" onclick="gerarQuestao()">✨ Nova</button>
+        </div>
+      </div>
+      <div id="questaoContainer" style="display:none"></div>
+      <div id="hintModal" class="modal-overlay">
+        <div class="modal">
+          <h3>💡 Dica</h3>
+          <p id="hintText"></p>
+          <button class="btn btn-primary" onclick="closeHint()">Continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTUDOS -->
+  <div class="tab-content" id="tabEstudos">
+    <div class="content-area" id="estudosContent">
+      <div class="empty-state" id="estudosEmpty">
+        <div class="icon">📚</div>
+        <h3>Modo Estudos</h3>
+        <p>Selecione um tópico na barra lateral para estudar o material didático.</p>
+      </div>
+      <div id="estudoContainer" style="display:none"></div>
+    </div>
+    <div class="chat-panel">
+      <div class="chat-header" id="chatHeader">💬 Chat com IA</div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Faça uma pergunta...">
+        <button class="btn btn-primary btn-sm" onclick="enviarPergunta()">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIMULADO -->
+  <div class="tab-content" id="tabSimulado">
+    <div class="content-area" id="simuladoContent">
+      <div id="simuladoConfig">
+        <div class="card simulado-config">
+          <h3>📋 Simulado</h3>
+          <p style="color:var(--text2);font-size:13px;margin-bottom:16px">
+            Simule as condições reais da prova. Selecione os tópicos, quantidade de questões e tempo limite.
+          </p>
+          <div class="config-group">
+            <label>Tópicos para incluir:</label>
+            <div class="checkbox-group" id="simuladoTopics"></div>
+          </div>
+          <div class="config-group">
+            <label>Quantidade de questões:</label>
+            <select id="simuladoQtd">
+              <option value="5">5 questões</option>
+              <option value="10" selected>10 questões</option>
+              <option value="15">15 questões</option>
+              <option value="20">20 questões</option>
+              <option value="30">30 questões</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label>Tempo limite:</label>
+            <select id="simuladoTempo">
+              <option value="0">Sem limite</option>
+              <option value="300">5 minutos</option>
+              <option value="600">10 minutos</option>
+              <option value="900" selected>15 minutos</option>
+              <option value="1800">30 minutos</option>
+              <option value="3600">60 minutos</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label>Nível das questões:</label>
+            <select id="simuladoNivel">
+              <option value="auto">Misturado (Auto)</option>
+              <option value="facil">Fácil</option>
+              <option value="medio">Médio</option>
+              <option value="dificil">Difícil</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="iniciarSimulado()" style="width:100%;justify-content:center;padding:12px">
+            🚀 Iniciar Simulado
+          </button>
+        </div>
+      </div>
+      <div id="simuladoQuestao" style="display:none">
+        <div class="simulado-header">
+          <span style="font-size:13px;font-weight:600" id="simuladoProgress">Questão 1/10</span>
+          <span class="timer" id="simuladoTimer">--:--</span>
+        </div>
+        <div class="simulado-progress">
+          <div class="bar"><div class="bar-fill" id="simuladoBarFill" style="width:0%"></div></div>
+          <div class="text"><span id="simuladoAcertos">✅ 0</span><span id="simuladoRestantes">⏳ 10 restantes</span></div>
+        </div>
+        <div id="simuladoQuestaoInner"></div>
+      </div>
+      <div id="simuladoResult" style="display:none">
+        <div class="card result-card" id="simuladoResultInner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVISÃO (Estudo Ativo) -->
+  <div class="tab-content" id="tabAtivo">
+    <div class="content-area" id="ativoContent">
+      <div class="empty-state" id="ativoEmpty">
+        <div class="icon">🔄</div>
+        <h3>Revisão Inteligente</h3>
+        <p>Responda questões na aba Prática ou Simulado para alimentar seu histórico. As questões que você erra voltam com mais frequência.</p>
+      </div>
+      <div id="ativoContainer" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+
+<script>
+// ========== CONSTANTS ==========
+const MAX_HISTORY = 300;
+const MAX_CHAT_HISTORY = 20;
+const SRS_INTERVALS = [1, 3, 7, 15, 30];
+const STORAGE_KEYS = { history: 'tdasMasterHistory', ativo: 'tdasAtivo', theme: 'tdasTheme' };
+
+// ========== DATA ==========
+const TOPICS = [
+  { g: '1. Língua Portuguesa', e: '📖', pts: 1, items: [
+    { id: 'interpretacao-textos', n: 'Interpretação de Textos', tags: ['compreensão', 'gêneros', 'textuais'] },
+    { id: 'gramatica', n: 'Gramática', tags: ['ortografia', 'classes', 'verbos', 'pontuação', 'concordância', 'regência', 'crase'] },
+    { id: 'coesao-reescrita', n: 'Coesão e Reescrita', tags: ['coesão', 'conectores', 'referenciação', 'reescrita'] }
+  ]},
+  { g: '2. DF, Mulheres, Legislação e Primeiros Socorros', e: '🏛️', pts: 1, items: [
+    { id: 'distrito-federal', n: 'Distrito Federal', tags: ['história', 'geografia', 'RIDE'] },
+    { id: 'politica-mulheres', n: 'Política para Mulheres', tags: ['PDPM', 'plano distrital'] },
+    { id: 'legislacao-df', n: 'Legislação do DF', tags: ['Lei Orgânica', 'LC 840', 'Maria da Penha'] },
+    { id: 'primeiros-socorros', n: 'Primeiros Socorros', tags: ['urgência', 'engasgo', 'queimaduras'] }
+  ]},
+  { g: '3. SUAS - Fundamentos e Organização', e: '🤝', pts: 2, items: [
+    { id: 'pnas-2004', n: 'PNAS/2004', tags: ['proteção social', 'matricialidade'] },
+    { id: 'suas-principios', n: 'SUAS - Princípios', tags: ['SUAS', 'seguranças'] },
+    { id: 'nob-suas-2012', n: 'NOB/SUAS 2012', tags: ['cofinanciamento', 'vigilância'] }
+  ]},
+  { g: '4. Programas e Benefícios do DF', e: '🎯', pts: 2, items: [
+    { id: 'programas-df', n: 'Programas Sociais', tags: ['Cartão Prato Cheio', 'Cartão Gás'] },
+    { id: 'beneficios-assistenciais', n: 'Benefícios Assistenciais', tags: ['Eventuais', 'SISAN'] }
+  ]},
+  { g: '5. Direito Constitucional', e: '⚖️', pts: 2, items: [
+    { id: 'cf-principios', n: 'Princípios Fundamentais', tags: ['CF/88', 'fundamentos'] },
+    { id: 'direitos-fundamentais', n: 'Direitos Fundamentais', tags: ['direitos', 'sociais'] },
+    { id: 'adm-publica-cf', n: 'Administração Pública na CF', tags: ['organização', 'servidores'] }
+  ]},
+  { g: '6. Direito Administrativo', e: '📋', pts: 2, items: [
+    { id: 'adm-conceitos', n: 'Estado, Governo e Administração', tags: ['conceitos'] },
+    { id: 'atos-administrativos', n: 'Atos Administrativos', tags: ['requisitos', 'atributos'] },
+    { id: 'poderes-administrativos', n: 'Poderes Administrativos', tags: ['hierárquico', 'disciplinar'] },
+    { id: 'lc-840-servidores', n: 'LC 840/2011 - Servidores', tags: ['provimento', 'disciplinar'] }
+  ]},
+  { g: '7. Atendimento e Arquivologia', e: '📁', pts: 2, items: [
+    { id: 'atendimento-publico', n: 'Atendimento ao Público', tags: ['qualidade', 'redação oficial'] },
+    { id: 'arquivologia', n: 'Arquivologia', tags: ['protocolo', 'arquivos', 'métodos'] }
+  ]},
+  { g: '8. Recursos Materiais e Compras', e: '📦', pts: 2, items: [
+    { id: 'adm-materiais', n: 'Administração de Materiais', tags: ['classificação', 'estoques'] },
+    { id: 'patrimonio', n: 'Gestão Patrimonial', tags: ['tombamento', 'inventário'] },
+    { id: 'compras-publicas', n: 'Compras Públicas (Lei 14.133/2021)', tags: ['licitações', 'etapas'] }
+  ]}
+];
+
+const topicPointsCache = new Map();
+TOPICS.forEach(g => g.items.forEach(t => topicPointsCache.set(t.id, g.pts)));
+
+const ESTUDOS_DB = [
+  { id:'interpretacao-textos', e:'📖', n:'Interpretação de Textos', g:'1. Língua Portuguesa', tags:['compreensão','gêneros','textuais'], desc:'Capacidade de compreender, analisar e interpretar textos de diferentes gêneros.', subs:[
+    { t:'Compreensão vs Interpretação', exp:'**Compreensão** é a análise objetiva do texto. **Interpretação** infere significados implícitos.', ctx:'Na dúvida, volte ao texto.' },
+    { t:'Tipos Textuais', exp:'**Narração**: história. **Descrição**: características. **Dissertação**: argumentação. **Injunção**: instrução.', ctx:'Identificar o tipo textual dominante é essencial.' },
+    { t:'Gêneros Textuais', exp:'Artigo, notícia, ofício, edital, ata. Foco em gêneros administrativos.', ctx:'Ofício, memorando, edital, ata, relatório.' }
+  ]},
+  { id:'gramatica', e:'📖', n:'Gramática', g:'1. Língua Portuguesa', tags:['ortografia','classes','verbos','pontuação','concordância','regência','crase'], desc:'Estrutura e funcionamento da língua portuguesa.', subs:[
+    { t:'Ortografia Oficial', exp:'Acordo Ortográfico 1990. Hífen, parônimos, homônimos, acentuação.', ctx:'Atenção a "porque/por que" e "mais/mas".'},
+    { t:'Classes de Palavras', exp:'Variáveis: substantivo, adjetivo, artigo, numeral, pronome, verbo. Invariáveis: advérbio, preposição, conjunção, interjeição.', ctx:'Base para concordância e regência.'},
+    { t:'Tempos e Modos Verbais', exp:'Indicativo (fatos), Subjuntivo (dúvida), Imperativo (ordem).', ctx:'Correlação verbal é tema frequente.'},
+    { t:'Coordenação e Subordinação', exp:'Coordenadas (independentes). Subordinadas (substantivas, adjetivas, adverbiais).', ctx:'Restritivas X Explicativas é questão clássica.'},
+    { t:'Pontuação', exp:'Vírgula, ponto e vírgula, dois-pontos, travessão.', ctx:'Vírgula com orações adjetivas é um dos mais cobrados.'},
+    { t:'Concordância Verbal e Nominal', exp:'Verbo concorda com sujeito. Adjetivo concorda com substantivo.', ctx:'Verbos impessoais: "haver" (existir) e "fazer" (tempo).'},
+    { t:'Regência Verbal e Nominal', exp:'Relação verbo/complemento. Ex: assistir (ver = ao; ajudar = o).', ctx:'"Aspirar ao cargo" (desejar), "Aspirar o ar" (inspirar).'},
+    { t:'Crase', exp:'Fusão "a" + "a". Substitua por palavra masculina: se aparecer "ao", há crase.', ctx:'Antes de verbos, palavras masculinas, pronomes: NÃO há crase.'}
+  ]},
+  { id:'coesao-reescrita', e:'📖', n:'Coesão e Reescrita', g:'1. Língua Portuguesa', tags:['coesão','conectores','reescrita'], desc:'Mecanismos de coesão e reescrita textual.', subs:[
+    { t:'Elementos de Referenciação', exp:'Anafórica (retoma) e catafórica (antecipa). Pronomes, sinônimos, elipse.', ctx:'Identificar termo retomado por pronome relativo é frequente.'},
+    { t:'Conectores', exp:'Adição (e, além disso), oposição (mas, porém), conclusão (logo, portanto), causa (porque, já que).', ctx:'Substituição de conectores mantendo o sentido é questão clássica.'},
+    { t:'Reescrita', exp:'Voz ativa/passiva, discurso direto/indireto, ordem direta/indireta, nominalização.', ctx:'Verifique se a reescrita MANTÉM o sentido original.'}
+  ]},
+  { id:'distrito-federal', e:'🏛️', n:'Distrito Federal', g:'2. DF, Mulheres, Legislação e Primeiros Socorros', tags:['história','geografia','RIDE'], desc:'Aspectos do DF e RIDE.', subs:[
+    { t:'Aspectos Históricos', exp:'Inaugurado em 21/04/1960. JK, Lúcio Costa, Oscar Niemeyer. Patrimônio UNESCO 1987.', ctx:'Data 21/04/1960 e JK são pontos frequentes.'},
+    { t:'Aspectos Geográficos e RIDE', exp:'Planato Central, Cerrado. RIDE: LC 94/1998 (DF + GO + MG).', ctx:'RIDE é diferente do DF.'},
+    { t:'Aspectos Políticos', exp:'3 poderes. Governador + Câmara Legislativa (24 deputados). Regiões Administrativas (sem municípios).', ctx:'DF não tem municípios nem prefeitos.'}
+  ]},
+  { id:'politica-mulheres', e:'🏛️', n:'Política para Mulheres', g:'2. DF, Mulheres, Legislação e Primeiros Socorros', tags:['PDPM'], desc:'Plano Distrital de Política para Mulheres.', subs:[
+    { t:'PDPM', exp:'Instrumento de planejamento. Eixos: autonomia, educação, saúde, enfrentamento à violência, participação política, cultura.', ctx:'Construído de forma participativa com conferências.'}
+  ]},
+  { id:'legislacao-df', e:'🏛️', n:'Legislação do DF', g:'2. DF, Mulheres, Legislação e Primeiros Socorros', tags:['Lei Orgânica','LC 840','Maria da Penha'], desc:'Lei Orgânica DF, LC 840/2011, Lei Maria da Penha.', subs:[
+    { t:'Lei Orgânica DF - Título VI', exp:'Ordem Social e Meio Ambiente: saúde, educação, meio ambiente.', ctx:'É a "Constituição" do DF.'},
+    { t:'LC 840/2011 - Deveres', exp:'Deveres: zelo, lealdade, legalidade, cumprir ordens (exceto ilegais), urbanidade, sigilo, moralidade.', ctx:'Decore os principais deveres.'},
+    { t:'Regime Disciplinar', exp:'Advertência, suspensão (até 90d), demissão, cassação, destituição. Prescrição: 5 anos (demissão), 2 anos (suspensão), 180d (advertência).', ctx:'Diferença entre sindicância e PAD.'},
+    { t:'Lei Maria da Penha', exp:'11.340/2006. 5 formas: física, psicológica, sexual, patrimonial, moral. Medidas protetivas.', ctx:'Aplica-se independente de orientação sexual, raça ou renda.'}
+  ]},
+  { id:'primeiros-socorros', e:'🏛️', n:'Primeiros Socorros', g:'2. DF, Mulheres, Legislação e Primeiros Socorros', tags:['urgência','engasgo','queimaduras'], desc:'Cuidados iniciais em emergências.', subs:[
+    { t:'Cuidados Iniciais', exp:'1. Segurança da cena. 2. Verificar consciência. 3. Chamar socorro (SAMU 192). 4. Iniciar primeiros socorros.', ctx:'Não mover vítima com suspeita de fratura na coluna.'},
+    { t:'Engasgo', exp:'Manobra de Heimlich: compressões acima do umbigo para dentro e para cima.', ctx:'Heimlich é padrão para adultos conscientes.'},
+    { t:'Sangramento, Fraturas, Queimaduras', exp:'Sangramento: compressão direta. Fratura: imobilizar. Queimadura: água corrente 20min.', ctx:'NUNCA passe manteiga ou pasta de dente em queimaduras.'},
+    { t:'Desmaio, Convulsão, Intoxicação', exp:'Desmaio: posição lateral. Convulsão: afastar objetos, não segurar, não colocar nada na boca.', ctx:'Durante convulsão NUNCA coloque a mão na boca da pessoa.'}
+  ]},
+  { id:'pnas-2004', e:'🤝', n:'PNAS/2004', g:'3. SUAS - Fundamentos e Organização', tags:['proteção social','matricialidade'], desc:'Política Nacional de Assistência Social.', subs:[
+    { t:'Princípios e Diretrizes', exp:'Supremacia da necessidade, universalização, dignidade, igualdade. Diretrizes: descentralização, participação popular, matricialidade sociofamiliar, territorialização.', ctx:'Matricialidade = família como núcleo central.'},
+    { t:'Proteções Afiançadas', exp:'PSB (CRAS, prevenção), PSE-MC (CREAS, violação), PSE-AC (acolhimento, ruptura).', ctx:'CRAS = prevenção. CREAS = violação. Acolhimento = ruptura.'}
+  ]},
+  { id:'suas-principios', e:'🤝', n:'SUAS - Princípios', g:'3. SUAS - Fundamentos e Organização', tags:['SUAS','seguranças'], desc:'Princípios e seguranças do SUAS.', subs:[
+    { t:'Organização', exp:'Gestão compartilhada (União, Estados, DF, Municípios). Financiamento tripartite. Controle social (conselhos).', ctx:'Controle social: Conselhos de Assistência Social.'},
+    { t:'Seguranças', exp:'Acolhida, convívio/vivência familiar, renda, autonomia e desenvolvimento.', ctx:'4 seguranças: acolhida, convívio, renda, autonomia.'}
+  ]},
+  { id:'nob-suas-2012', e:'🤝', n:'NOB/SUAS 2012', g:'3. SUAS - Fundamentos e Organização', tags:['cofinanciamento','vigilância'], desc:'Norma Operacional Básica do SUAS.', subs:[
+    { t:'Responsabilidades', exp:'União: coordenação nacional. Estado: coordenação regional. Município: execução local. Cofinanciamento tripartite.', ctx:'Pisos: PBF, PBV, PMC, PAC.'},
+    { t:'Gestão e Vigilância', exp:'Gestão do trabalho: planos de carreira. Vigilância: diagnóstico social para orientar serviços.', ctx:'Vigilância = diagnóstico social do território.'}
+  ]},
+  { id:'programas-df', e:'🎯', n:'Programas Sociais DF', g:'4. Programas e Benefícios do DF', tags:['Prato Cheio','Cartão Gás'], desc:'Principais programas sociais do DF.', subs:[
+    { t:'Cartão Prato Cheio', exp:'R$ 250/mês para compra de alimentos. CadÚnico, renda até 1/2 SM.', ctx:'Secretaria de Desenvolvimento Social.'},
+    { t:'Cartão Gás', exp:'Valor do botijão (13kg). Bimestral. CadÚnico, renda até 1/2 SM.', ctx:'Programa distrital (não federal).'},
+    { t:'Plano DF Social', exp:'Conjunto de ações: assistência social, transferência de renda, segurança alimentar, inclusão produtiva.', ctx:'Articula diferentes programas do DF.'}
+  ]},
+  { id:'beneficios-assistenciais', e:'🎯', n:'Benefícios Assistenciais', g:'4. Programas e Benefícios do DF', tags:['Eventuais','SISAN'], desc:'Benefícios eventuais e segurança alimentar.', subs:[
+    { t:'Benefícios Eventuais', exp:'Natalidade, morte, vulnerabilidade temporária. Natureza temporária.', ctx:'Regulamentados pela LOAS e CNAS.'},
+    { t:'SISAN', exp:'Lei 11.346/2006. Segurança alimentar: acesso regular a alimentos de qualidade.', ctx:'Restaurantes Comunitários: refeições a R$ 1,00.'}
+  ]},
+  { id:'cf-principios', e:'⚖️', n:'Princípios Fundamentais', g:'5. Direito Constitucional', tags:['CF/88','fundamentos'], desc:'Princípios fundamentais da CF/88.', subs:[
+    { t:'Fundamentos (Art. 1º)', exp:'Soberania, Cidadania, Dignidade, Valores sociais, Pluralismo (SOCIDIVAPLU).', ctx:'Estão no Art. 1º. São 5 incisos.'},
+    { t:'Objetivos (Art. 3º)', exp:'Construir, Garantir, Erradicar, Promover (CONGAERRAPRO).', ctx:'Fundamentos = base. Objetivos = metas.'},
+    { t:'Relações Internacionais (Art. 4º)', exp:'Independência, direitos humanos, autodeterminação, não-intervenção, paz, cooperação.', ctx:'Brasil busca integração da América Latina.'}
+  ]},
+  { id:'direitos-fundamentais', e:'⚖️', n:'Direitos Fundamentais', g:'5. Direito Constitucional', tags:['direitos','sociais'], desc:'Direitos e deveres na CF.', subs:[
+    { t:'Art. 5º', exp:'Igualdade, legalidade, liberdade, intimidade, devido processo legal, contraditório e ampla defesa.', ctx:'Segurança jurídica: direito adquirido, ato jurídico perfeito, coisa julgada.'},
+    { t:'Direitos Sociais (Art. 6-7)', exp:'Educação, saúde, alimentação, moradia, trabalho, previdência. Direitos trabalhistas: FGTS, férias, 13º.', ctx:'Alimentação e transporte incluídos pela EC 90/2015.'}
+  ]},
+  { id:'adm-publica-cf', e:'⚖️', n:'Administração Pública na CF', g:'5. Direito Constitucional', tags:['organização','servidores'], desc:'Organização do Estado e servidores na CF.', subs:[
+    { t:'Organização do Estado', exp:'Federação: União, Estados, DF, Municípios (autônomos). Princípios: LIMPSE.', ctx:'Eficiência incluída pela EC 19/1998.'},
+    { t:'Servidores', exp:'Concurso público (regra). Estabilidade: 3 anos. Vedação de acumulação (exceções: professor, técnico, saúde).', ctx:'Cargos comissionados: livre nomeação e exoneração.'}
+  ]},
+  { id:'adm-conceitos', e:'📋', n:'Estado, Governo e Administração', g:'6. Direito Administrativo', tags:['conceitos'], desc:'Conceitos fundamentais de Direito Administrativo.', subs:[
+    { t:'Conceitos', exp:'Estado: povo, território, governo. Governo: poder político. Adm. Pública: órgãos e agentes.', ctx:'Subjetivo = quem faz. Objetivo = o que faz.'}
+  ]},
+  { id:'atos-administrativos', e:'📋', n:'Atos Administrativos', g:'6. Direito Administrativo', tags:['requisitos','atributos'], desc:'Atos administrativos: conceito, requisitos, atributos.', subs:[
+    { t:'Requisitos (COMPETE)', exp:'Competência, Objeto, Motivo, Procedimento/Forma, Finalidade.', ctx:'COMPETE ou COFI-FO.'},
+    { t:'Atributos', exp:'Presunção de legitimidade, Imperatividade, Autoexecutoriedade, Tipicidade.', ctx:'PIA + Tipicidade.'},
+    { t:'Extinção', exp:'Anulação (ilegalidade, retroativo), Revogação (inconveniência, não retroativo), Cassação, Caducidade.', ctx:'Autotutela: Adm. pode anular próprios atos.'}
+  ]},
+  { id:'poderes-administrativos', e:'📋', n:'Poderes Administrativos', g:'6. Direito Administrativo', tags:['hierárquico','disciplinar'], desc:'Poderes da Administração Pública.', subs:[
+    { t:'Hierárquico e Disciplinar', exp:'Hierárquico: ordenar e fiscalizar. Disciplinar: punir infrações.', ctx:'Hierárquico = interno. Disciplinar = punir.'},
+    { t:'Regulamentar e Polícia', exp:'Regulamentar: complementar lei. Polícia: limitar direitos. Atributos: Discricionariedade, Autoexecutoriedade, Coercibilidade.', ctx:'Ciclo: ordem, consentimento, fiscalização, sanção.'}
+  ]},
+  { id:'lc-840-servidores', e:'📋', n:'LC 840/2011 - Servidores', g:'6. Direito Administrativo', tags:['provimento','disciplinar'], desc:'Regime jurídico dos servidores do DF.', subs:[
+    { t:'Provimento e Vacância', exp:'Provimento: nomeação, promoção, readaptação. Vacância: exoneração, demissão, aposentadoria.', ctx:'Reintegração = retorno após demissão. Recondução = retorno ao cargo anterior.'},
+    { t:'Direitos e Deveres', exp:'Direitos: remuneração, férias, licenças. Deveres: assiduidade, urbanidade, sigilo. PAD: contraditório e ampla defesa.', ctx:'Penalidades: advertência, suspensão (90d), demissão.'}
+  ]},
+  { id:'atendimento-publico', e:'📁', n:'Atendimento ao Público', g:'7. Atendimento e Arquivologia', tags:['qualidade','redação oficial'], desc:'Qualidade no atendimento e redação oficial.', subs:[
+    { t:'Qualidade no Atendimento', exp:'Cortesia, empatia, eficiência, comunicação clara, resolutividade, trabalho em equipe.', ctx:'Servidor deve tratar todos com educação e respeito.'},
+    { t:'Redação Oficial', exp:'Impessoalidade, clareza, concisão, formalidade. Ofício, memorando, e-mail, ata, relatório.', ctx:'Fecho: "Respeitosamente" (autoridade superior) ou "Atenciosamente".'}
+  ]},
+  { id:'arquivologia', e:'📁', n:'Arquivologia', g:'7. Atendimento e Arquivologia', tags:['protocolo','arquivos','métodos'], desc:'Gestão documental e arquivologia.', subs:[
+    { t:'Protocolo', exp:'Recebimento, registro, distribuição, tramitação. Teoria das 3 idades: corrente, intermediário, permanente.', ctx:'Tabela de temporalidade define prazos.'},
+    { t:'Métodos', exp:'Alfabético, numérico, geográfico, ideográfico, variadex.', ctx:'Alfabético é o mais comum. Dígito-terminal para grandes volumes.'}
+  ]},
+  { id:'adm-materiais', e:'📦', n:'Administração de Materiais', g:'8. Recursos Materiais e Compras', tags:['classificação','estoques'], desc:'Classificação e gestão de materiais.', subs:[
+    { t:'Curva ABC', exp:'A (20%/80% valor), B (30%/15%), C (50%/5%). Controle rigoroso em A.', ctx:'Priorizar controle sobre itens de maior valor.'},
+    { t:'Armazenagem', exp:'PEPS (perecíveis), UEPS. Classificação, identificação, endereçamento.', ctx:'PEPS = Primeiro que Entra, Primeiro que Sai.'}
+  ]},
+  { id:'patrimonio', e:'📦', n:'Gestão Patrimonial', g:'8. Recursos Materiais e Compras', tags:['tombamento','inventário'], desc:'Tombamento e controle patrimonial.', subs:[
+    { t:'Tombamento e Inventário', exp:'Registro, numeração, localização. Inventário anual ou por mudança de gestão.', ctx:'Baixa: alienação, inservibilidade, extravio, sinistro.'}
+  ]},
+  { id:'compras-publicas', e:'📦', n:'Compras Públicas (Lei 14.133/2021)', g:'8. Recursos Materiais e Compras', tags:['licitações','etapas'], desc:'Nova Lei de Licitações.', subs:[
+    { t:'Modalidades', exp:'Pregão, concorrência, concurso, leilão, diálogo competitivo. Extinguiu tomada de preços e convite.', ctx:'14.133/2021 substitui 8.666/93 gradualmente.'},
+    { t:'Etapas', exp:'Planejamento → Edital → Propostas → Julgamento → Habilitação → Recursos → Adjudicação → Contrato → Execução.', ctx:'Nova lei reforça a fase de planejamento.'}
+  ]}
+];
+
+// ========== STATE ==========
+let currentTab = 'pratica';
+let currentTopic = null;
+let currentQuestion = null;
+let currentFeedback = null;
+let selectedAnswer = null;
+let attempts = 0;
+let chatHistory = [];
+let searchTimeout = null;
+let questaoHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+let estudoAtivoData = JSON.parse(localStorage.getItem(STORAGE_KEYS.ativo) || '{"questoes":{}}');
+let temaEscuro = localStorage.getItem(STORAGE_KEYS.theme) !== 'light';
+
+// Simulado state
+let simuladoState = null;
+
+// ========== HELPERS ==========
+function getTopicPoints(topicId) { return topicPointsCache.get(topicId) || 2; }
+function getTopicName(id) { return TOPICS.flatMap(g => g.items).find(t => t.id === id)?.n || id; }
+function getModel() { return document.getElementById('modelSelect').value; }
+function escHtml(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  setupSearch();
+  setupSimuladoConfig();
+  document.documentElement.setAttribute('data-theme', temaEscuro ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = temaEscuro ? '🌙' : '☀️';
+  document.getElementById('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') enviarPergunta(); });
+  updateAtivoBadge();
+});
+
+// ========== SEARCH DEBOUNCE ==========
+function setupSearch() {
+  const input = document.getElementById('searchInput');
+  input.addEventListener('input', () => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => renderSidebar(input.value), 200);
+  });
+}
+
+// ========== SIDEBAR ==========
+function renderSidebar(filter = '') {
+  const container = document.getElementById('sidebarGroups');
+  container.innerHTML = '';
+  const f = filter.toLowerCase().trim();
+
+  TOPICS.forEach(group => {
+    const items = group.items.filter(t =>
+      !f || t.n.toLowerCase().includes(f) || t.tags.some(tag => tag.toLowerCase().includes(f))
+    );
+    if (f && !items.length) return;
+
+    const gDiv = document.createElement('div');
+    const gTitle = document.createElement('div');
+    gTitle.className = 'group-title';
+    gTitle.innerHTML = `${group.e} ${group.g} <span style="font-size:9px;margin-left:auto">${group.pts}p</span>`;
+    gTitle.onclick = () => {
+      const next = gTitle.nextElementSibling;
+      next.style.display = next.style.display === 'none' ? '' : 'none';
+    };
+    gDiv.appendChild(gTitle);
+
+    const itemsDiv = document.createElement('div');
+    itemsDiv.className = 'group-items';
+    items.forEach(topic => {
+      const item = document.createElement('div');
+      item.className = `topic-item${currentTopic === topic.id ? ' active' : ''}`;
+      item.innerHTML = `${topic.n} <span class="pts-badge">${group.pts}p</span>`;
+      item.onclick = () => selectTopic(topic.id);
+      itemsDiv.appendChild(item);
+    });
+    gDiv.appendChild(itemsDiv);
+    container.appendChild(gDiv);
+  });
+}
+
+function selectTopic(id) {
+  currentTopic = id;
+  currentQuestion = null;
+  currentFeedback = null;
+  selectedAnswer = null;
+  document.querySelectorAll('.topic-item').forEach(el => el.classList.remove('active'));
+  const topic = TOPICS.flatMap(g => g.items).find(t => t.id === id);
+  document.querySelectorAll('.topic-item').forEach(el => {
+    if (el.textContent.startsWith(topic?.n || '')) el.classList.add('active');
+  });
+
+  if (currentTab === 'pratica') {
+    document.getElementById('questaoContainer').style.display = 'none';
+    document.getElementById('praticaEmpty').style.display = '';
+  } else if (currentTab === 'estudos') {
+    renderEstudo(id);
+  }
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+// ========== TABS ==========
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  const idx = { pratica: 0, estudos: 1, simulado: 2, ativo: 3 }[tab] + 1;
+  document.querySelector(`.tab-btn:nth-child(${idx})`).classList.add('active');
+  document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add('active');
+  if (tab === 'estudos' && currentTopic) renderEstudo(currentTopic);
+  else if (tab === 'ativo') renderEstudoAtivo();
+  else if (tab === 'simulado' && !simuladoState) {
+    document.getElementById('simuladoConfig').style.display = 'block';
+    document.getElementById('simuladoQuestao').style.display = 'none';
+    document.getElementById('simuladoResult').style.display = 'none';
+  }
+}
+
+// ========== PRÁTICA ==========
+function getSelectedNivel() {
+  const active = document.querySelector('#praticaNivelSelector .active');
+  return active?.dataset?.nivel || 'auto';
+}
+
+document.querySelector('#praticaNivelSelector').addEventListener('click', e => {
+  if (e.target.dataset?.nivel) {
+    document.querySelectorAll('#praticaNivelSelector button').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+  }
+});
+
+function pickGenero(topicId) {
+  const topic = TOPICS.flatMap(g => g.items).find(t => t.id === topicId);
+  if (!topic || !topic.tags?.length) return '';
+  return topic.tags[Math.floor(Math.random() * topic.tags.length)];
+}
+
+async function gerarQuestao() {
+  if (!currentTopic) { mostrarDica('Selecione um tópico na barra lateral primeiro.'); return; }
+  const nivel = getSelectedNivel();
+  const genero = pickGenero(currentTopic);
+
+  document.getElementById('praticaEmpty').style.display = 'none';
+  document.getElementById('questaoContainer').style.display = 'block';
+  document.getElementById('questaoContainer').innerHTML = `
+    <div class="loading"><div class="spinner"></div><span>Gerando questão...</span></div>`;
+
+  try {
+    const res = await fetch('/gerar-questao', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topico: getTopicName(currentTopic), nivel, genero, historico: questaoHistory.slice(-10), modelo: getModel() })
+    });
+    if (!res.ok) throw new Error('Erro ao gerar questão');
+    currentQuestion = await res.json();
+    const topic = TOPICS.flatMap(g => g.items).find(t => t.id === currentTopic);
+    currentQuestion.conceitos = currentQuestion.conceitos || [topic?.n || currentTopic];
+    currentQuestion.genero = genero;
+    attempts = 0; selectedAnswer = null; currentFeedback = null;
+    renderQuestao();
+  } catch (err) {
+    document.getElementById('questaoContainer').innerHTML =
+      `<div class="feedback-card show wrong"><h3>❌ Erro</h3><p>${escHtml(err.message)}</p></div>`;
+  }
+}
+
+function renderQuestao() {
+  if (!currentQuestion) return;
+  const q = currentQuestion;
+  const alt = q.alternativas || [];
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  let html = '<div class="question-card card">';
+  if (q.genero) {
+    html += `<div style="font-size:10px;color:var(--text3);margin-bottom:8px;display:flex;gap:8px">
+      <span style="padding:1px 7px;border-radius:4px;background:var(--surface2);font-weight:600">${escHtml(q.genero)}</span>
+      <span>${getTopicPoints(currentTopic)}pt</span>
+    </div>`;
+  }
+  html += `<div class="enunciado">${escHtml(q.enunciado)}</div>`;
+  html += '<div class="alternativas">';
+
+  alt.forEach((a, i) => {
+    let cls = '';
+    let check = '';
+    if (currentFeedback) {
+      if (i === q.alternativa_correta) { cls = 'correct'; check = '✅'; }
+      else if (i === selectedAnswer && !currentFeedback.correto) { cls = 'wrong'; check = '❌'; }
+    } else if (selectedAnswer === i) {
+      cls = 'selected';
+    }
+    html += `<div class="alternativa ${cls}" onclick="${currentFeedback ? '' : `selectAlternativa(${i})`}">
+      <span class="letter">${letters[i]}</span>
+      <span>${escHtml(a.replace(/^[A-E]\)\s*/, ''))}</span>
+      ${check ? `<span class="check-icon">${check}</span>` : ''}
+    </div>`;
+  });
+
+  html += '</div></div>';
+
+  if (currentFeedback) {
+    const fb = currentFeedback;
+    const pts = getTopicPoints(currentTopic);
+    html += `<div class="feedback-card show ${fb.correto ? 'correct' : 'wrong'}">
+      <h3>${fb.correto ? '✅ Correto!' : '❌ Incorreto'}</h3>
+      <div class="pts">${fb.correto ? `+${pts} ponto${pts !== 1 ? 's' : ''}` : '0 pontos'}</div>
+      <div class="resumo">${fb.correto ? 'Resposta correta!' : `A alternativa correta é <strong>${letters[q.alternativa_correta]}</strong>.`}</div>
+      ${q.explicacao ? `<div class="explicacao">${q.explicacao}</div>` : ''}
+      ${fb.explicacao && fb.explicacao !== q.explicacao ? `<div class="explicacao">${fb.explicacao}</div>` : ''}
+    </div>`;
+  }
+
+  html += '<div class="action-bar">';
+  if (!currentFeedback) {
+    html += `<button class="btn btn-success" onclick="verificarResposta()" ${selectedAnswer !== null ? '' : 'disabled'}>✓ Verificar</button>
+      <button class="btn btn-ghost btn-sm" onclick="pedirDica()">💡 Dica</button>`;
+  } else {
+    html += `<button class="btn btn-primary" onclick="gerarQuestao()">✨ Próxima</button>`;
+  }
+  html += '</div>';
+
+  document.getElementById('questaoContainer').innerHTML = html;
+}
+
+function selectAlternativa(idx) {
+  if (currentFeedback) return;
+  selectedAnswer = idx;
+  document.querySelectorAll('.alternativa').forEach((el, i) => el.classList.toggle('selected', i === idx));
+  document.querySelector('.btn-success').disabled = false;
+}
+
+async function verificarResposta() {
+  if (selectedAnswer === null) return;
+  const isCorrect = selectedAnswer === currentQuestion.alternativa_correta;
+  const pts = getTopicPoints(currentTopic);
+
+  try {
+    const res = await fetch('/verificar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ questao: currentQuestion, resposta: { alternativa_escolhida: selectedAnswer } })
+    });
+    if (!res.ok) throw new Error('');
+    const data = await res.json();
+    currentFeedback = {
+      correto: isCorrect, pontos: isCorrect ? pts : 0,
+      resumo: data.resumo || '',
+      explicacao: data.explicacao || currentQuestion.explicacao || ''
+    };
+  } catch {
+    currentFeedback = {
+      correto: isCorrect, pontos: isCorrect ? pts : 0,
+      resumo: isCorrect ? 'Resposta correta!' : 'Resposta incorreta.',
+      explicacao: currentQuestion.explicacao || ''
+    };
+  }
+
+  logQuestao(currentQuestion, currentFeedback);
+  renderQuestao();
+  if (isCorrect) showConfetti();
+}
+
+async function pedirDica() {
+  attempts++;
+  try {
+    const res = await fetch('/dica', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ questao: currentQuestion, topico: currentTopic, tentativas: attempts })
+    });
+    const d = await res.json();
+    mostrarDica(`💡 Dica (${d.tentativa + 1}ª): ${d.dica}`);
+  } catch {
+    mostrarDica(`💡 ${currentQuestion.dica_inicial || 'Pense nos conceitos fundamentais.'}`);
+  }
+}
+
+function mostrarDica(texto) {
+  document.getElementById('hintText').innerHTML = escHtml(texto);
+  document.getElementById('hintModal').classList.add('show');
+}
+function closeHint() { document.getElementById('hintModal').classList.remove('show'); }
+
+function logQuestao(questao, feedback) {
+  const pts = getTopicPoints(currentTopic);
+  const entry = {
+    id: Date.now().toString(),
+    data: new Date().toISOString(),
+    topico: currentTopic,
+    topicoNome: getTopicName(currentTopic),
+    genero: questao.genero || '',
+    enunciado: questao.enunciado,
+    acertou: feedback.correto,
+    pontos: feedback.correto ? pts : 0,
+    alternativa_correta: questao.alternativa_correta,
+    alternativas: questao.alternativas || [],
+    conceitos: questao.conceitos || []
+  };
+  questaoHistory.unshift(entry);
+  if (questaoHistory.length > MAX_HISTORY) questaoHistory.pop();
+  localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(questaoHistory));
+  updateEstudoAtivo(entry);
+  updateAtivoBadge();
+}
+
+// ========== ESTUDOS ==========
+function renderEstudo(id) {
+  const data = ESTUDOS_DB.find(e => e.id === id);
+  if (!data) return;
+
+  document.getElementById('estudosEmpty').style.display = 'none';
+  const container = document.getElementById('estudoContainer');
+  container.style.display = 'block';
+  document.getElementById('chatHeader').textContent = `💬 Chat - ${data.n}`;
+  document.getElementById('chatMessages').innerHTML = '';
+  chatHistory = [];
+
+  let html = `<div class="content-header">
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:4px">${data.e} ${data.n}</h2>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:8px">${data.desc}</p>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px">
+      ${data.tags.map(t => `<span style="font-size:10px;padding:2px 8px;border-radius:8px;background:var(--primary-dim);color:var(--primary)">${t}</span>`).join('')}
+    </div>
+  </div>`;
+
+  html += '<div class="action-bar" style="margin-bottom:14px">';
+  html += `<button class="btn btn-primary btn-sm" onclick="gerarExplicacaoIA('${id}')">🤖 Explicar</button>`;
+  html += `<button class="btn btn-secondary btn-sm" onclick="gerarExemplosIA('${id}')">🧪 Exemplos</button>`;
+  html += `<button class="btn btn-ghost btn-sm" onclick="gerarQuestaoEstudo('${id}')">👩‍🏫 Questão</button>`;
+  html += '</div>';
+
+  if (data.subs?.length) {
+    data.subs.forEach((sub, idx) => {
+      html += '<div class="subtopic">';
+      html += `<div class="subtopic-header" onclick="toggleSub(${idx})"><span class="arrow">▶</span> ${sub.t}</div>`;
+      html += `<div class="subtopic-body" id="subBody${idx}">
+        ${renderMarkdown(sub.exp)}
+        ${sub.ctx ? `<p style="color:var(--primary);font-weight:600;margin-top:6px">💡 ${sub.ctx}</p>` : ''}
+      </div></div>`;
+    });
+  }
+
+  html += '<div id="estudoIA" style="margin-top:12px"></div>';
+  container.innerHTML = html;
+}
+
+function toggleSub(idx) {
+  const body = document.getElementById(`subBody${idx}`);
+  const header = body.previousElementSibling;
+  body.classList.toggle('open');
+  header.classList.toggle('open');
+}
+
+function renderMarkdown(text) {
+  if (!text) return '';
+  let t = escHtml(text);
+  t = t.replace(/### (.+)/g, '<h3>$1</h3>').replace(/## (.+)/g, '<h2>$1</h2>').replace(/# (.+)/g, '<h1>$1</h1>');
+  t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  t = t.replace(/`(.+?)`/g, '<code>$1</code>');
+  t = t.replace(/^- (.+)/gm, '<li>$1</li>');
+  t = t.replace(/^\d+\.\s(.+)/gm, '<li>$1</li>');
+  t = t.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
+  t = t.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank">$1</a>');
+  t = t.replace(/---/g, '<hr>');
+  t = t.replace(/\|(.+)\|/g, (m) => {
+    if (m.includes('---')) return '';
+    const cells = m.split('|').filter(c => c.trim()).map(c => `<td>${c.trim()}</td>`).join('');
+    return `<tr>${cells}</tr>`;
+  });
+  t = t.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  return t;
+}
+
+async function gerarExplicacaoIA(id) {
+  const data = ESTUDOS_DB.find(e => e.id === id);
+  if (!data) return;
+  document.getElementById('estudoIA').innerHTML = '<div class="loading"><div class="spinner"></div><span>Gerando explicação...</span></div>';
+  try {
+    const res = await fetch('/estudo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topico: data.n, modelo: getModel() }) });
+    const r = await res.json();
+    document.getElementById('estudoIA').innerHTML =
+      `<div class="subtopic"><div class="subtopic-header open" style="cursor:default"><span class="arrow">▶</span> 🤖 Explicação</div>
+      <div class="subtopic-body open"><div class="study-content">${renderMarkdown(r.explicacao)}</div></div></div>`;
+  } catch { document.getElementById('estudoIA').innerHTML = '<p class="feedback-card show wrong">Erro ao gerar explicação.</p>'; }
+}
+
+async function gerarExemplosIA(id) {
+  const data = ESTUDOS_DB.find(e => e.id === id);
+  if (!data) return;
+  document.getElementById('estudoIA').innerHTML = '<div class="loading"><div class="spinner"></div><span>Gerando exemplos...</span></div>';
+  try {
+    const res = await fetch('/exemplos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topico: data.n, modelo: getModel() }) });
+    const r = await res.json();
+    document.getElementById('estudoIA').innerHTML =
+      `<div class="subtopic"><div class="subtopic-header open" style="cursor:default"><span class="arrow">▶</span> 🧪 Exemplos</div>
+      <div class="subtopic-body open"><div class="study-content">${renderMarkdown(r.exemplos)}</div></div></div>`;
+  } catch { document.getElementById('estudoIA').innerHTML = '<p class="feedback-card show wrong">Erro ao gerar exemplos.</p>'; }
+}
+
+function gerarQuestaoEstudo(id) {
+  currentTopic = id;
+  document.querySelectorAll('#praticaNivelSelector button').forEach(b => b.classList.remove('active'));
+  document.querySelector('#praticaNivelSelector button[data-nivel="medio"]')?.classList.add('active');
+  switchTab('pratica');
+  gerarQuestao();
+}
+
+// ========== CHAT ==========
+async function enviarPergunta() {
+  const input = document.getElementById('chatInput');
+  const pergunta = input.value.trim();
+  if (!pergunta) return;
+
+  const messages = document.getElementById('chatMessages');
+  messages.innerHTML += `<div class="chat-msg user"><div class="content">${escHtml(pergunta)}</div></div>`;
+  messages.innerHTML += `<div class="chat-typing"><span></span><span></span><span></span></div>`;
+  messages.scrollTop = messages.scrollHeight;
+  input.value = '';
+
+  const data = ESTUDOS_DB.find(e => e.id === currentTopic);
+
+  try {
+    const res = await fetch('/perguntar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topico: data?.n || getTopicName(currentTopic) || 'Concurso TDAS', pergunta, historico: chatHistory, modelo: getModel() })
+    });
+    const r = await res.json();
+    messages.querySelector('.chat-typing')?.remove();
+    messages.innerHTML += `<div class="chat-msg ai"><div class="content">${renderMarkdown(r.resposta)}</div></div>`;
+    chatHistory.push({ role: 'user', content: pergunta }, { role: 'assistant', content: r.resposta });
+    if (chatHistory.length > MAX_CHAT_HISTORY) chatHistory.splice(0, 2);
+  } catch {
+    messages.querySelector('.chat-typing')?.remove();
+    messages.innerHTML += `<div class="chat-msg ai">Desculpe, não consegui processar sua pergunta agora.</div>`;
+  }
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// ========== SIMULADO ==========
+function setupSimuladoConfig() {
+  const container = document.getElementById('simuladoTopics');
+  TOPICS.forEach(g => {
+    const label = document.createElement('label');
+    label.innerHTML = `<input type="checkbox" value="${g.g}" checked><span>${g.e} ${g.g} (${g.pts}p)</span>`;
+    container.appendChild(label);
+  });
+}
+
+function iniciarSimulado() {
+  const selectedTopics = [];
+  document.querySelectorAll('#simuladoTopics input:checked').forEach(cb => selectedTopics.push(cb.value));
+  if (!selectedTopics.length) { mostrarDica('Selecione pelo menos um grupo de tópicos.'); return; }
+
+  const qtd = parseInt(document.getElementById('simuladoQtd').value);
+  const tempo = parseInt(document.getElementById('simuladoTempo').value);
+  const nivel = document.getElementById('simuladoNivel').value;
+
+  const topicIds = TOPICS.filter(g => selectedTopics.includes(g.g)).flatMap(g => g.items.map(t => ({ id: t.id, pts: g.pts, nome: t.n })));
+  if (!topicIds.length) return;
+
+  const questoesSimulado = [];
+  for (let i = 0; i < qtd; i++) {
+    const t = topicIds[i % topicIds.length];
+    questoesSimulado.push({ topicoId: t.id, topicoNome: t.nome, pts: t.pts, respondida: false, acertou: false, questao: null, resposta: null });
+  }
+
+  simuladoState = {
+    questoes: questoesSimulado,
+    currentIdx: 0,
+    total: qtd,
+    acertos: 0,
+    pontos: 0,
+    startTime: Date.now(),
+    timeLimit: tempo,
+    nivel,
+    timerInterval: null,
+    finished: false
+  };
+
+  document.getElementById('simuladoConfig').style.display = 'none';
+  document.getElementById('simuladoResult').style.display = 'none';
+  document.getElementById('simuladoQuestao').style.display = 'block';
+
+  if (tempo > 0) {
+    simuladoState.timerInterval = setInterval(() => updateSimuladoTimer(), 1000);
+  }
+
+  carregarQuestaoSimulado();
+}
+
+function updateSimuladoTimer() {
+  if (!simuladoState || simuladoState.finished) return;
+  const elapsed = Math.floor((Date.now() - simuladoState.startTime) / 1000);
+  const remaining = simuladoState.timeLimit - elapsed;
+
+  if (remaining <= 0) {
+    finalizarSimulado();
+    return;
+  }
+
+  const mins = Math.floor(remaining / 60);
+  const secs = remaining % 60;
+  const timer = document.getElementById('simuladoTimer');
+  timer.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  timer.className = 'timer' + (remaining < 60 ? ' danger' : remaining < 180 ? ' warning' : '');
+}
+
+async function carregarQuestaoSimulado() {
+  if (!simuladoState) return;
+  const idx = simuladoState.currentIdx;
+  const qData = simuladoState.questoes[idx];
+  const container = document.getElementById('simuladoQuestaoInner');
+
+  document.getElementById('simuladoProgress').textContent = `Questão ${idx + 1}/${simuladoState.total}`;
+  document.getElementById('simuladoBarFill').style.width = `${(idx / simuladoState.total) * 100}%`;
+  document.getElementById('simuladoAcertos').textContent = `✅ ${simuladoState.acertos}`;
+  document.getElementById('simuladoRestantes').textContent = `⏳ ${simuladoState.total - idx} restantes`;
+
+  container.innerHTML = '<div class="loading"><div class="spinner"></div><span>Carregando questão...</span></div>';
+
+  try {
+    const genero = pickGenero(qData.topicoId);
+    const res = await fetch('/gerar-questao', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topico: qData.topicoNome, nivel: simuladoState.nivel, genero, modelo: getModel() })
+    });
+    if (!res.ok) throw new Error('');
+    const questao = await res.json();
+    questao.genero = genero;
+    qData.questao = questao;
+    renderSimuladoQuestao();
+  } catch {
+    container.innerHTML = '<div class="feedback-card show wrong"><h3>Erro</h3><p>Não foi possível carregar a questão.</p></div>';
+  }
+}
+
+function renderSimuladoQuestao() {
+  if (!simuladoState) return;
+  const idx = simuladoState.currentIdx;
+  const qData = simuladoState.questoes[idx];
+  const q = qData.questao;
+  if (!q) return;
+
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  let html = '<div class="card">';
+  html += `<div style="font-size:10px;color:var(--text3);margin-bottom:8px;font-weight:600">
+    ${qData.topicoNome} · ${qData.pts} ponto${qData.pts !== 1 ? 's' : ''}
+  </div>`;
+  html += `<div class="enunciado" style="border-left-color:var(--warn)">${escHtml(q.enunciado)}</div>`;
+  html += '<div class="alternativas">';
+
+  q.alternativas.forEach((a, i) => {
+    html += `<div class="alternativa" onclick="responderSimulado(${i})">
+      <span class="letter">${letters[i]}</span>
+      <span>${escHtml(a.replace(/^[A-E]\)\s*/, ''))}</span>
+    </div>`;
+  });
+
+  html += '</div></div>';
+  document.getElementById('simuladoQuestaoInner').innerHTML = html;
+}
+
+function responderSimulado(idx) {
+  if (!simuladoState || simuladoState.finished) return;
+  const qData = simuladoState.questoes[simuladoState.currentIdx];
+  const q = qData.questao;
+  if (!q) return;
+
+  qData.respondida = true;
+  qData.resposta = idx;
+  qData.acertou = idx === q.alternativa_correta;
+  if (qData.acertou) { simuladoState.acertos++; simuladoState.pontos += qData.pts; }
+
+  const oldTopic = currentTopic;
+  currentTopic = qData.topicoId;
+  logQuestao(q, { correto: qData.acertou, pontos: qData.acertou ? qData.pts : 0 });
+  currentTopic = oldTopic;
+
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  let html = '<div class="card">';
+  html += `<div style="font-size:10px;color:var(--text3);margin-bottom:8px;font-weight:600">${qData.topicoNome} · ${qData.pts}p</div>`;
+  html += `<div class="enunciado" style="border-left-color:${qData.acertou ? 'var(--success)' : 'var(--error)'}">${escHtml(q.enunciado)}</div>`;
+  html += '<div class="alternativas">';
+
+  q.alternativas.forEach((a, i) => {
+    let cls = '';
+    let check = '';
+    if (i === q.alternativa_correta) { cls = 'correct'; check = '✅'; }
+    else if (i === idx && !qData.acertou) { cls = 'wrong'; check = '❌'; }
+    html += `<div class="alternativa ${cls}" style="cursor:default">
+      <span class="letter">${letters[i]}</span>
+      <span>${escHtml(a.replace(/^[A-E]\)\s*/, ''))}</span>
+      ${check ? `<span class="check-icon">${check}</span>` : ''}
+    </div>`;
+  });
+
+  html += '</div>';
+  html += `<div class="feedback-card show ${qData.acertou ? 'correct' : 'wrong'}" style="margin-top:12px">
+    <h3>${qData.acertou ? `✅ +${qData.pts} ponto${qData.pts !== 1 ? 's' : ''}` : '❌ Incorreto'}</h3>
+    <div class="explicacao">${q.explicacao || ''}</div>
+  </div>`;
+  html += '</div>';
+
+  document.getElementById('simuladoQuestaoInner').innerHTML = html;
+  document.getElementById('simuladoAcertos').textContent = `✅ ${simuladoState.acertos}`;
+
+  setTimeout(() => {
+    simuladoState.currentIdx++;
+    if (simuladoState.currentIdx >= simuladoState.total) {
+      finalizarSimulado();
+    } else {
+      carregarQuestaoSimulado();
+    }
+  }, 1500);
+}
+
+function finalizarSimulado() {
+  if (!simuladoState) return;
+  simuladoState.finished = true;
+  if (simuladoState.timerInterval) clearInterval(simuladoState.timerInterval);
+
+  document.getElementById('simuladoQuestao').style.display = 'none';
+  document.getElementById('simuladoResult').style.display = 'block';
+
+  const total = simuladoState.total;
+  const acertos = simuladoState.acertos;
+  const pontos = simuladoState.pontos;
+  const pct = total > 0 ? Math.round((acertos / total) * 100) : 0;
+
+  const topicBreakdown = {};
+  simuladoState.questoes.forEach(q => {
+    if (!topicBreakdown[q.topicoNome]) topicBreakdown[q.topicoNome] = { total: 0, acertos: 0, pontos: 0 };
+    topicBreakdown[q.topicoNome].total++;
+    if (q.acertou) { topicBreakdown[q.topicoNome].acertos++; topicBreakdown[q.topicoNome].pontos += q.pts; }
+  });
+
+  let html = `<div class="big-score">${pontos}</div>
+    <div class="result-label">pontos</div>
+    <div class="result-detail">
+      <div><div class="num" style="color:var(--success)">${acertos}</div><div class="lbl">Certas</div></div>
+      <div><div class="num" style="color:var(--error)">${total - acertos}</div><div class="lbl">Erradas</div></div>
+      <div><div class="num" style="color:var(--primary)">${pct}%</div><div class="lbl">Aproveitamento</div></div>
+    </div>`;
+
+  html += '<div class="topic-breakdown"><h4 style="font-size:14px;margin-bottom:8px">📊 Desempenho por Tópico</h4>';
+  Object.entries(topicBreakdown).forEach(([nome, stats]) => {
+    html += `<div class="topic-row">
+      <span>${nome}</span>
+      <span>${stats.acertos}/${stats.total} (${Math.round(stats.acertos/stats.total*100)}%) · ${stats.pontos}p</span>
+    </div>`;
+  });
+  html += '</div>';
+
+  html += `<div style="margin-top:16px;display:flex;gap:8px;justify-content:center">
+    <button class="btn btn-primary" onclick="reiniciarSimulado()">🔄 Novo Simulado</button>
+    <button class="btn btn-secondary" onclick="switchTab('pratica')">📝 Praticar</button>
+  </div>`;
+
+  document.getElementById('simuladoResultInner').innerHTML = html;
+
+  if (pct >= 70) showConfetti();
+}
+
+function reiniciarSimulado() {
+  simuladoState = null;
+  document.getElementById('simuladoResult').style.display = 'none';
+  document.getElementById('simuladoConfig').style.display = 'block';
+}
+
+// ========== ESTUDO ATIVO ==========
+function updateEstudoAtivo(entry) {
+  const questoes = estudoAtivoData.questoes;
+  const qId = entry.id;
+
+  if (!questoes[qId]) {
+    questoes[qId] = {
+      enunciado: entry.enunciado, alternativas: entry.alternativas,
+      alternativa_correta: entry.alternativa_correta, topico: entry.topico,
+      topicoNome: entry.topicoNome, conceitos: entry.conceitos,
+      genero: entry.genero || '',
+      historico: [], proxima_revisao: null,
+      intervalo: 0, revisoes_certas_consecutivas: 0
+    };
+  }
+
+  const q = questoes[qId];
+  q.historico.push({ data: entry.data, acertou: entry.acertou, pontos: entry.pontos });
+
+  if (entry.acertou) {
+    q.revisoes_certas_consecutivas++;
+    const idx = Math.min(q.revisoes_certas_consecutivas - 1, SRS_INTERVALS.length - 1);
+    q.intervalo = SRS_INTERVALS[idx];
+    const next = new Date();
+    next.setDate(next.getDate() + q.intervalo);
+    q.proxima_revisao = next.toISOString();
+  } else {
+    q.revisoes_certas_consecutivas = 0;
+    q.intervalo = 0;
+    q.proxima_revisao = null;
+  }
+
+  localStorage.setItem(STORAGE_KEYS.ativo, JSON.stringify(estudoAtivoData));
+}
+
+function updateAtivoBadge() {
+  const badge = document.querySelector('#ativoTabBtn .due-badge');
+  const now = new Date();
+  let count = 0;
+  Object.values(estudoAtivoData.questoes).forEach(q => {
+    if (!q.proxima_revisao) { count++; return; }
+    if (new Date(q.proxima_revisao) <= now) count++;
+  });
+  if (count > 0) {
+    if (!badge) {
+      const b = document.createElement('span');
+      b.className = 'due-badge'; b.textContent = count;
+      document.getElementById('ativoTabBtn').appendChild(b);
+    } else badge.textContent = count;
+  } else if (badge) badge.remove();
+}
+
+function renderEstudoAtivo() {
+  const container = document.getElementById('ativoContainer');
+  container.style.display = 'block';
+  document.getElementById('ativoEmpty').style.display = 'none';
+
+  const questoes = estudoAtivoData.questoes;
+  const entries = Object.entries(questoes);
+  const now = new Date();
+
+  const total = entries.length;
+  let certas = 0, pontosTotal = 0;
+  entries.forEach(([, q]) => {
+    q.historico.forEach(h => { if (h.acertou) { certas++; pontosTotal += h.pontos || 0; } });
+  });
+  const taxa = total > 0 ? Math.round((certas / Math.max(1, entries.reduce((a, [, q]) => a + q.historico.length, 0))) * 100) : 0;
+
+  const due = entries.filter(([, q]) => !q.proxima_revisao || new Date(q.proxima_revisao) <= now);
+  const dueCount = due.length;
+
+  let html = `<div class="ativo-stats">
+    <div class="stat-card"><div class="value">${total}</div><div class="label">Questões</div></div>
+    <div class="stat-card"><div class="value">${taxa}%</div><div class="label">Aproveitamento</div></div>
+    <div class="stat-card"><div class="value">${pontosTotal}</div><div class="label">Pontos</div></div>
+    <div class="stat-card"><div class="value">${dueCount}</div><div class="label">Revisar Hoje</div></div>
+  </div>`;
+
+  if (due.length === 0) {
+    html += `<div class="empty-state">
+      <div class="icon" style="font-size:36px">✅</div>
+      <h3>Em dia!</h3>
+      <p style="font-size:13px">Nenhuma questão precisa de revisão agora. Continue praticando!</p>
+    </div>`;
+    container.innerHTML = html;
+    return;
+  }
+
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  due.forEach(([id, q]) => {
+    const ultimoAcerto = q.historico.length > 0 ? q.historico[q.historico.length - 1].acertou : false;
+    const isDue = !q.proxima_revisao || new Date(q.proxima_revisao) <= now;
+    const isOverdue = q.proxima_revisao && (now - new Date(q.proxima_revisao)) / (1000 * 60 * 60 * 24) > 1;
+
+    html += `<div class="questao-revisao">
+      <div class="meta">
+        <span class="tag">${q.topicoNome || q.topico}</span>
+        ${q.genero ? `<span class="tag">${escHtml(q.genero)}</span>` : ''}
+        ${isOverdue ? '<span class="tag overdue">⚠️ Atrasada</span>' : isDue && q.proxima_revisao ? '<span class="tag due">📅 Hoje</span>' : ''}
+        <span>${q.historico.length}x</span>
+        <span style="color:${ultimoAcerto ? 'var(--success)' : 'var(--error)'}">${ultimoAcerto ? '✅' : '❌'} último</span>
+        ${q.intervalo > 0 ? `<span>próxima: ${q.intervalo}d</span>` : '<span style="color:var(--error)">repetir</span>'}
+      </div>
+      <div style="font-size:13.5px;line-height:1.5;margin-bottom:10px">${escHtml(q.enunciado)}</div>`;
+
+    if (q.alternativas?.length) {
+      q.alternativas.forEach((a, i) => {
+        const isCorrect = i === q.alternativa_correta;
+        html += `<div class="alt-row ${isCorrect ? 'correct-answer' : ''}">
+          <strong>${letters[i]})</strong> ${escHtml(a.replace(/^[A-E]\)\s*/, ''))}
+          ${isCorrect ? ' ✅' : ''}
+        </div>`;
+      });
+    }
+
+    html += `<div class="action-bar" style="margin-top:10px">
+      <button class="btn btn-primary btn-sm" onclick="switchTab('pratica');selectTopic('${q.topico}');gerarQuestao()">📝 Revisar</button>
+      <button class="btn btn-ghost btn-sm" onclick="removerDaRevisao('${id}')">🗑️ Ignorar</button>
+    </div></div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function removerDaRevisao(id) {
+  delete estudoAtivoData.questoes[id];
+  localStorage.setItem(STORAGE_KEYS.ativo, JSON.stringify(estudoAtivoData));
+  renderEstudoAtivo();
+  updateAtivoBadge();
+}
+
+// ========== CONFETTI ==========
+function showConfetti() {
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  const colors = ['#4fc3f7', '#66bb6a', '#ffa726', '#ef5350', '#ab47bc', '#fff176'];
+  for (let i = 0; i < 50; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 2 + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    container.appendChild(piece);
+  }
+  document.body.appendChild(container);
+  setTimeout(() => container.remove(), 4000);
+}
+
+// ========== THEME ==========
+function toggleTheme() {
+  temaEscuro = !temaEscuro;
+  document.documentElement.setAttribute('data-theme', temaEscuro ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = temaEscuro ? '🌙' : '☀️';
+  localStorage.setItem(STORAGE_KEYS.theme, temaEscuro ? 'dark' : 'light');
+}
+
+// ========== KEYBOARD ==========
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key === 'Enter' && currentTab === 'pratica' && selectedAnswer !== null) verificarResposta();
+  if (e.ctrlKey && e.key === 'n' && currentTab === 'pratica') { e.preventDefault(); gerarQuestao(); }
+  if (e.key === 'Escape') closeHint();
+  if (e.key >= '1' && e.key <= '5' && currentTab === 'pratica' && !currentFeedback) {
+    const idx = parseInt(e.key) - 1;
+    const alt = document.querySelectorAll('.alternativa')[idx];
+    if (alt) { selectAlternativa(idx); }
+  }
+});
+</script>
+</body>
+</html>
