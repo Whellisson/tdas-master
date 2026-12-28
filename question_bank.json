@@ -1,0 +1,423 @@
+{
+  "distrito federal|facil|história": [
+    {
+      "enunciado": "Em que data foi inaugurada Brasília, capital do Brasil?",
+      "alternativas": [
+        "A) 21 de abril de 1960",
+        "B) 15 de novembro de 1889",
+        "C) 7 de setembro de 1822",
+        "D) 1º de janeiro de 2000",
+        "E) 13 de maio de 1888"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "Brasília foi inaugurada em 21 de abril de 1960, durante o governo de Juscelino Kubitschek.",
+      "dica_inicial": "A data está relacionada à construção de Brasília no governo JK.",
+      "conceitos": [
+        "Distrito Federal",
+        "Brasília",
+        "1960"
+      ],
+      "genero": "história",
+      "_cachedAt": 1797978931984
+    },
+    {
+      "enunciado": "Brasília é a capital federal desde que ano?",
+      "alternativas": [
+        "A) 1960",
+        "B) 1950",
+        "C) 1970",
+        "D) 1980",
+        "E) 1940"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "Brasília tornou-se a capital federal em 21 de abril de 1960.",
+      "dica_inicial": "Foi na metade do século XX.",
+      "conceitos": [
+        "Distrito Federal",
+        "Brasília"
+      ],
+      "genero": "história",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "distrito federal|facil|geografia": [
+    {
+      "enunciado": "O Distrito Federal está localizado em qual região do Brasil?",
+      "alternativas": [
+        "A) Centro-Oeste",
+        "B) Sudeste",
+        "C) Sul",
+        "D) Nordeste",
+        "E) Norte"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O Distrito Federal está localizado na região Centro-Oeste, no Planalto Central.",
+      "dica_inicial": "Pense na localização geográfica de Brasília.",
+      "conceitos": [
+        "Distrito Federal",
+        "Região Centro-Oeste"
+      ],
+      "genero": "geografia",
+      "_cachedAt": 1797978931984
+    },
+    {
+      "enunciado": "O DF não possui municípios. Como são divididas suas regiões?",
+      "alternativas": [
+        "A) Regiões Administrativas",
+        "B) Bairros",
+        "C) Distritos",
+        "D) Comarcas",
+        "E) Províncias"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O Distrito Federal é dividido em Regiões Administrativas (RAs), e não em municípios.",
+      "dica_inicial": "Qual o termo usado no lugar de \"municípios\" no DF?",
+      "conceitos": [
+        "Distrito Federal",
+        "Regiões Administrativas"
+      ],
+      "genero": "geografia",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "distrito federal|medio|política": [
+    {
+      "enunciado": "Quantos deputados compõem a Câmara Legislativa do Distrito Federal?",
+      "alternativas": [
+        "A) 24",
+        "B) 81",
+        "C) 513",
+        "D) 12",
+        "E) 36"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "A Câmara Legislativa do Distrito Federal é composta por 24 deputados distritais.",
+      "dica_inicial": "É um número par menor que 30.",
+      "conceitos": [
+        "Câmara Legislativa",
+        "DF"
+      ],
+      "genero": "política",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "distrito federal|medio|geografia": [
+    {
+      "enunciado": "O que é a RIDE (Região Integrada de Desenvolvimento do DF)?",
+      "alternativas": [
+        "A) Região que inclui DF e municípios de GO e MG",
+        "B) Região metropolitana de Brasília",
+        "C) Área de proteção ambiental do DF",
+        "D) Órgão de trânsito do DF",
+        "E) Secretaria de desenvolvimento do DF"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "A RIDE, criada pela LC 94/1998, inclui o Distrito Federal e municípios de Goiás e Minas Gerais.",
+      "dica_inicial": "Envolve mais de um estado.",
+      "conceitos": [
+        "RIDE",
+        "LC 94/1998",
+        "DF"
+      ],
+      "genero": "geografia",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "lc 840/2011 - servidores|facil|disciplinar": [
+    {
+      "enunciado": "Qual das seguintes é uma penalidade prevista na LC 840/2011 para servidores do DF?",
+      "alternativas": [
+        "A) Advertência",
+        "B) Multa",
+        "C) Prisão",
+        "D) Perda de aposentadoria",
+        "E) Cassação de CPF"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "A LC 840/2011 prevê as penalidades de advertência, suspensão (até 90 dias) e demissão.",
+      "dica_inicial": "É a mais branda das penalidades previstas.",
+      "conceitos": [
+        "LC 840/2011",
+        "Penalidades"
+      ],
+      "genero": "disciplinar",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "lei maria da penha|facil|violência": [
+    {
+      "enunciado": "A Lei Maria da Penha (Lei 11.340/2006) define quantas formas de violência doméstica?",
+      "alternativas": [
+        "A) 5",
+        "B) 3",
+        "C) 4",
+        "D) 6",
+        "E) 7"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "A Lei Maria da Penha define 5 formas de violência: física, psicológica, sexual, patrimonial e moral.",
+      "dica_inicial": "Conte com os dedos: física, psicológica, sexual...",
+      "conceitos": [
+        "Maria da Penha",
+        "Violência"
+      ],
+      "genero": "violência",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "suas - princípios|facil|suas": [
+    {
+      "enunciado": "Qual unidade do SUAS é responsável pela Proteção Social Básica?",
+      "alternativas": [
+        "A) CRAS",
+        "B) CREAS",
+        "C) INSS",
+        "D) CAPS",
+        "E) UPA"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O CRAS (Centro de Referência de Assistência Social) é a unidade responsável pela Proteção Social Básica do SUAS.",
+      "dica_inicial": "A letra B é de Básica.",
+      "conceitos": [
+        "SUAS",
+        "CRAS",
+        "Proteção Social"
+      ],
+      "genero": "SUAS",
+      "_cachedAt": 1797978931984
+    },
+    {
+      "enunciado": "O CREAS atua em qual nível de proteção do SUAS?",
+      "alternativas": [
+        "A) Proteção Social Especial de Média Complexidade",
+        "B) Proteção Social Básica",
+        "C) Proteção Social Especial de Alta Complexidade",
+        "D) Proteção Previdenciária",
+        "E) Proteção Universal"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O CREAS (Centro de Referência Especializado de Assistência Social) atua na Proteção Social Especial de Média Complexidade.",
+      "dica_inicial": "CREAS é Especializado, para situações de violação de direitos.",
+      "conceitos": [
+        "SUAS",
+        "CREAS",
+        "Média Complexidade"
+      ],
+      "genero": "SUAS",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "suas - fundamentos|facil|proteção": [
+    {
+      "enunciado": "A PNAS/2004 estabelece qual princípio como organizador da assistência social?",
+      "alternativas": [
+        "A) Matricialidade sociofamiliar",
+        "B) Centralização política",
+        "C) Privatização dos serviços",
+        "D) Filantropia",
+        "E) Assistencialismo"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "A PNAS/2004 adota a matricialidade sociofamiliar, colocando a família como núcleo central das ações.",
+      "dica_inicial": "A família é o centro.",
+      "conceitos": [
+        "PNAS/2004",
+        "Matricialidade"
+      ],
+      "genero": "proteção",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "programas sociais df|facil|benefícios": [
+    {
+      "enunciado": "Qual o valor mensal do Cartão Prato Cheio no Distrito Federal?",
+      "alternativas": [
+        "A) R$ 250",
+        "B) R$ 100",
+        "C) R$ 500",
+        "D) R$ 150",
+        "E) R$ 50"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O Cartão Prato Cheio concede R$ 250 mensais para compra de alimentos, destinado a famílias inscritas no CadÚnico.",
+      "dica_inicial": "É um valor entre 200 e 300 reais.",
+      "conceitos": [
+        "Cartão Prato Cheio",
+        "Programas Sociais DF"
+      ],
+      "genero": "benefícios",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "cf/88 - princípios|facil|fundamentos": [
+    {
+      "enunciado": "Qual dos seguintes é um fundamento da República Federativa do Brasil (Art. 1º da CF/88)?",
+      "alternativas": [
+        "A) Soberania",
+        "B) Livre iniciativa",
+        "C) Igualdade entre estados",
+        "D) Defesa da paz",
+        "E) Não intervenção"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "São fundamentos do Art. 1º: soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e pluralismo político.",
+      "dica_inicial": "Lembre-se do mnemônico SOCIDIVAPLU.",
+      "conceitos": [
+        "CF/88",
+        "Fundamentos",
+        "Art. 1º"
+      ],
+      "genero": "fundamentos",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "coesão e reescrita|facil|coesão": [
+    {
+      "enunciado": "Qual elemento de coesão textual retoma um termo mencionado anteriormente no texto?",
+      "alternativas": [
+        "A) Anáfora",
+        "B) Catáfora",
+        "C) Elipse",
+        "D) Conjunção",
+        "E) Preposição"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "A anáfora retoma um termo já mencionado. A catáfora antecipa. A elipse omite.",
+      "dica_inicial": "Ana = voltar, Cata = frente.",
+      "conceitos": [
+        "Coesão",
+        "Anáfora",
+        "Referenciação"
+      ],
+      "genero": "coesão",
+      "_cachedAt": 1797978931984
+    },
+    {
+      "enunciado": "Na frase \"João chegou. ___ estava cansado\", qual pronome preenche a lacuna mantendo a coesão referencial?",
+      "alternativas": [
+        "A) Ele",
+        "B) Isso",
+        "C) Aquilo",
+        "D) Nós",
+        "E) Vocês"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O pronome \"Ele\" retoma \"João\", estabelecendo coesão referencial anafórica.",
+      "dica_inicial": "Qual pronome se refere a João?",
+      "conceitos": [
+        "Coesão",
+        "Pronomes",
+        "Referenciação"
+      ],
+      "genero": "coesão",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "interpretação de textos|facil|compreensão": [
+    {
+      "enunciado": "Em um texto dissertativo-argumentativo, qual é a principal característica?",
+      "alternativas": [
+        "A) Defesa de um ponto de vista com argumentos",
+        "B) Narração de uma história fictícia",
+        "C) Descrição detalhada de um objeto",
+        "D) Apresentação de instruções",
+        "E) Relato de fatos cronológicos"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O texto dissertativo-argumentativo tem como principal característica a defesa de uma tese por meio de argumentos.",
+      "dica_inicial": "Dissertar = discutir, argumentar.",
+      "conceitos": [
+        "Interpretação",
+        "Tipos textuais",
+        "Dissertação"
+      ],
+      "genero": "compreensão",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "gramática|facil|crase": [
+    {
+      "enunciado": "Qual das frases abaixo apresenta uso CORRETO da crase?",
+      "alternativas": [
+        "A) Fui à praia ontem.",
+        "B) Fui a praia ontem.",
+        "C) Fui à uma praia ontem.",
+        "D) Fui à qualquer praia.",
+        "E) Fui à aquela praia."
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "Antes de palavras femininas determinadas, ocorre a fusão \"a\" (preposição) + \"a\" (artigo) = à. \"Praia\" é feminina e determinada.",
+      "dica_inicial": "Substitua por palavra masculina: se aparecer \"ao\", tem crase.",
+      "conceitos": [
+        "Crase",
+        "Gramática"
+      ],
+      "genero": "crase",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "compras públicas (lei 14.133/2021)|facil|licitações": [
+    {
+      "enunciado": "Qual das seguintes NÃO é uma modalidade de licitação prevista na Lei 14.133/2021?",
+      "alternativas": [
+        "A) Tomada de Preços",
+        "B) Pregão",
+        "C) Concorrência",
+        "D) Leilão",
+        "E) Diálogo Competitivo"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "A Lei 14.133/2021 extinguiu as modalidades Tomada de Preços e Convite. As modalidades são: pregão, concorrência, concurso, leilão e diálogo competitivo.",
+      "dica_inicial": "Qual modalidade foi extinta pela nova lei?",
+      "conceitos": [
+        "Lei 14.133/2021",
+        "Licitações"
+      ],
+      "genero": "licitações",
+      "_cachedAt": 1797978931984
+    }
+  ],
+  "primeiros socorros|facil|urgência": [
+    {
+      "enunciado": "Qual o número de telefone para acionar o Serviço de Atendimento Móvel de Urgência (SAMU)?",
+      "alternativas": [
+        "A) 192",
+        "B) 190",
+        "C) 193",
+        "D) 191",
+        "E) 199"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O SAMU é acionado pelo número 192. O 190 é Polícia Militar, 193 é Corpo de Bombeiros.",
+      "dica_inicial": "SAMU = 192, como \"1, 2, socorro!\".",
+      "conceitos": [
+        "Primeiros Socorros",
+        "SAMU"
+      ],
+      "genero": "urgência",
+      "_cachedAt": 1797978931985
+    }
+  ],
+  "direitos fundamentais|facil|direitos": [
+    {
+      "enunciado": "Qual artigo da CF/88 trata dos direitos e garantias fundamentais individuais?",
+      "alternativas": [
+        "A) Art. 5º",
+        "B) Art. 1º",
+        "C) Art. 3º",
+        "D) Art. 37",
+        "E) Art. 2º"
+      ],
+      "alternativa_correta": 0,
+      "explicacao": "O Art. 5º da Constituição Federal trata dos direitos e garantias fundamentais individuais e coletivos.",
+      "dica_inicial": "É o artigo mais famoso da CF.",
+      "conceitos": [
+        "CF/88",
+        "Art. 5º",
+        "Direitos Fundamentais"
+      ],
+      "genero": "direitos",
+      "_cachedAt": 1797978931985
+    }
+  ]
+}
